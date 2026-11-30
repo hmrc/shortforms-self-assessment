@@ -107,7 +107,7 @@ class SA1XmlGeneratorSpec extends PlaySpec {
       val xml = result.toOption.getOrElse(fail(s"expected valid XML but got $result"))
       xml must include("<CredentialID>cred-123</CredentialID>")
       xml must include("<UserType>Other</UserType>")
-      xml must include("<Id>9998</Id>")
+      xml must include("<ID>9998</ID>")
       xml must include("<Session_ID>session-abc</Session_ID>")
       xml must include("""<Submitted_Date>2026-11-09T15:00:00.000Z</Submitted_Date>""")
       xml must include("""ShortForm_ID="SA1"""")

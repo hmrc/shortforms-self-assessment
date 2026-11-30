@@ -135,7 +135,7 @@ object SA1XmlGenerator {
     val header    = child(doc, envelope, "Header")
     val client    = child(doc, header, "Client")
     val vendor    = child(doc, client, "Vendor")
-    child(doc, vendor, "Id", VendorId)
+    child(doc, vendor, "ID", VendorId)
     child(doc, vendor, "Name", VendorName)
     val product   = child(doc, client, "Product")
     child(doc, product, "Name", ProductName)
