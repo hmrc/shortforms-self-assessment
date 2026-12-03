@@ -17,6 +17,7 @@
 package uk.gov.hmrc.shortformsselfassessment.services.sa1
 
 import org.w3c.dom.{Document, Element}
+import play.api.Logging
 import uk.gov.hmrc.shortformsselfassessment.models.sa1.{SA1Request, Submitter}
 import uk.gov.hmrc.shortformsselfassessment.utils.DateTimeFormats
 
@@ -30,7 +31,7 @@ import javax.xml.transform.dom.DOMSource
 import javax.xml.transform.stream.StreamResult
 import javax.xml.transform.{OutputKeys, TransformerFactory}
 
-object SA1XmlGenerator {
+object SA1XmlGenerator extends Logging {
 
   private val EnvelopeNamespace  = "http://www.hmrc.gov.uk/iforms-channel/submission/envelope/request/1"
   private val ShortFormNamespace = "http://www.hmrc.gov.uk/iforms-channel/shortform/1"
@@ -50,6 +51,7 @@ object SA1XmlGenerator {
     val shortForm = shortFormDocument(request, submitter.sessionId, submittedAt)
     SA1XmlValidator.validate(shortForm).map { _ =>
       val xml = envelopeXml(shortForm, submitter.credentialId, submittedAt, submitterUserType(submitter.affinityGroup))
+      logger.info(s"[SA1XmlGenerator][generate] generated SA1 XML payload:\n$xml")
       xml
     }
   }
